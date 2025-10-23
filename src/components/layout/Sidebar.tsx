@@ -1,0 +1,77 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Logo } from '@/components/ui/Logo';
+
+export function Sidebar() {
+  const pathname = usePathname();
+
+  const menuItems = [
+    { id: 'home', name: 'Home', icon: '🏠', href: '/dashboard' },
+    { id: 'planos', name: 'Planos', icon: '📁', href: '/planos' },
+    { id: 'disciplinas', name: 'Disciplinas', icon: '📚', href: '/disciplinas' },
+    { id: 'edital', name: 'Edital', icon: '📄', href: '/edital' },
+    { id: 'planejamento', name: 'Planejamento', icon: '📅', href: '/planejamento' },
+    { id: 'revisoes', name: 'Revisões', icon: '🔄', href: '/revisoes' },
+    { id: 'historico', name: 'Histórico', icon: '🕐', href: '/historico' },
+    { id: 'estatisticas', name: 'Estatísticas', icon: '📊', href: '/estatisticas' },
+    { id: 'simulados', name: 'Simulados', icon: '📝', href: '/simulados' }
+  ];
+
+  const isActive = (href: string) => {
+    if (href === '/dashboard') {
+      return pathname === '/dashboard';
+    }
+    return pathname === href;
+  };
+
+  return (
+    <div className="w-72 bg-slate-800/95 backdrop-blur-xl border-r border-slate-700/50 flex flex-col shadow-2xl">
+      {/* Logo */}
+      <div className="p-6 border-b border-slate-700/50">
+        <div className="flex items-center space-x-3">
+          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+            <span className="text-white font-bold text-lg">QG</span>
+          </div>
+          <div>
+            <h2 className="text-white font-bold text-lg">Sistema de Gestão</h2>
+            <p className="text-slate-400 text-sm">de Estudos</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 p-4 space-y-1">
+        {menuItems.map((item) => (
+          <Link key={item.id} href={item.href}>
+            <button
+              className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 ${
+                isActive(item.href)
+                  ? 'bg-primary text-white shadow-lg shadow-primary/40'
+                  : 'text-slate-300 hover:bg-slate-700/60 hover:text-white'
+              }`}
+            >
+              <span className="text-xl">{item.icon}</span>
+              <span className="font-medium">{item.name}</span>
+            </button>
+          </Link>
+        ))}
+      </nav>
+
+      {/* User Profile */}
+      <div className="p-4 border-t border-slate-700/50">
+        <div className="flex items-center space-x-3 p-3 rounded-lg bg-slate-700/60">
+          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+            <span className="text-sm font-bold text-white">JS</span>
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-white font-semibold text-sm truncate">João Silva</p>
+            <p className="text-slate-400 text-xs truncate">joao@email.com</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -4,20 +4,19 @@
  */
 
 import { Button } from '@/components/ui/Button';
-import Image from 'next/image';
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header/Navigation */}
-      <header className="bg-gradient-to-r from-black/95 via-gray-900/95 to-black/95 backdrop-blur-xl shadow-2xl border-b border-primary/30 sticky top-0 z-50">
+      <header className="bg-linear-to-r from-black/95 via-gray-900/95 to-black/95 backdrop-blur-xl shadow-2xl border-b border-primary/30 sticky top-0 z-50">
         <div className="container mx-auto px-6 py-6">
           <div className="flex justify-between items-center">
             {/* Logo Section */}
             <div className="flex items-center space-x-4">
               <div className="relative">
                 {/* Caveira Militar Limpa */}
-                <div className="w-16 h-16 bg-gradient-to-br from-gray-800 to-black rounded-lg flex items-center justify-center shadow-lg border border-primary/30">
+                <div className="w-16 h-16 bg-linear-to-br from-gray-800 to-black rounded-lg flex items-center justify-center shadow-lg border border-primary/30">
                   <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2C13.1 2 14 2.9 14 4C14 4.74 13.6 5.39 13 5.73V7H14C15.1 7 16 7.9 16 9V10H18C19.1 10 20 10.9 20 12V13H21C21.6 13 22 13.4 22 14V16C22 16.6 21.6 17 21 17H20V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V17H3C2.4 17 2 16.6 2 16V14C2 13.4 2.4 13 3 13H4V12C4 10.9 4.9 10 6 10H8V9C8 7.9 8.9 7 10 7H11V5.73C10.4 5.39 10 4.74 10 4C10 2.9 10.9 2 12 2M12 4C11.4 4 11 4.4 11 5S11.4 6 12 6 13 5.6 13 5 12.6 4 12 4M9 8V10H7V8H9M17 8V10H15V8H17M8 12V14H6V12H8M18 12V14H16V12H18M7 15V17H5V15H7M19 15V17H17V15H19M9 18V20H7V18H9M17 18V20H15V18H17Z"/>
                   </svg>
@@ -37,39 +36,36 @@ export default function LandingPage() {
             <nav className="hidden lg:flex items-center space-x-10">
               <a href="#recursos" className="text-gray-300 hover:text-white transition-all duration-300 font-medium relative group text-lg">
                 Recursos
-                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-linear-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
               <a href="#depoimentos" className="text-gray-300 hover:text-white transition-all duration-300 font-medium relative group text-lg">
                 Depoimentos
-                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-linear-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
               <a href="#precos" className="text-gray-300 hover:text-white transition-all duration-300 font-medium relative group text-lg">
                 Preços
-                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-linear-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
               <a href="#contato" className="text-gray-300 hover:text-white transition-all duration-300 font-medium relative group text-lg">
                 Contato
-                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute -bottom-2 left-0 w-0 h-0.5 bg-linear-to-r from-primary to-red-400 transition-all duration-300 group-hover:w-full"></span>
               </a>
             </nav>
 
             {/* Action Buttons */}
             <div className="flex items-center space-x-3">
-              <Button 
-                variant="ghost" 
-                size="lg" 
-                className="text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 font-medium px-6 py-3"
-                asChild
+              <a 
+                href="/login"
+                className="inline-flex items-center justify-center rounded-lg text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 font-medium px-6 py-3"
               >
-                <a href="/login">Entrar</a>
-              </Button>
-              <Button 
-                size="lg" 
-                className="bg-primary hover:bg-red-600 text-white font-semibold px-8 py-3 transition-all duration-300"
-                asChild
+                Entrar
+              </a>
+              <a 
+                href="/cadastro"
+                className="inline-flex items-center justify-center rounded-lg bg-primary hover:bg-red-600 text-white font-semibold px-8 py-3 transition-all duration-300"
               >
-                <a href="/cadastro">Começar Grátis</a>
-              </Button>
+                Começar Grátis
+              </a>
             </div>
 
             {/* Mobile Menu Button */}
@@ -114,9 +110,12 @@ export default function LandingPage() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-              <Button size="lg" className="bg-primary hover:bg-red-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 shadow-xl" asChild>
-                <a href="/cadastro">Começar Agora - Grátis</a>
-              </Button>
+              <a 
+                href="/cadastro"
+                className="inline-flex items-center justify-center rounded-lg bg-primary hover:bg-red-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 shadow-xl"
+              >
+                Começar Agora - Grátis
+              </a>
               <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold backdrop-blur-sm">
                 Ver Demonstração
               </Button>
@@ -186,9 +185,12 @@ export default function LandingPage() {
               <p className="text-lg mb-6">
                 Você está perdendo tempo, dinheiro e oportunidades. Mas isso <strong>pode mudar hoje</strong>.
               </p>
-              <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold" asChild>
-                <a href="/cadastro">Descobrir a Solução</a>
-              </Button>
+              <a 
+                href="/cadastro"
+                className="inline-flex items-center justify-center rounded-lg bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+              >
+                Descobrir a Solução
+              </a>
             </div>
           </div>
         </div>
@@ -351,9 +353,12 @@ export default function LandingPage() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold" asChild>
-              <a href="/cadastro">Começar Agora - Grátis</a>
-            </Button>
+            <a 
+              href="/cadastro"
+              className="inline-flex items-center justify-center rounded-lg bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+            >
+              Começar Agora - Grátis
+            </a>
             <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold">
               Falar com Especialista
             </Button>
@@ -474,9 +479,12 @@ export default function LandingPage() {
             Junte-se a mais de 2.847 aprovados que transformaram seus estudos com o QG da Aprovação.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold" asChild>
-              <a href="/cadastro">🚀 Começar Agora - Grátis</a>
-            </Button>
+            <a 
+              href="/cadastro"
+              className="inline-flex items-center justify-center rounded-lg bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+            >
+              🚀 Começar Agora - Grátis
+            </a>
             <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold">
               📞 Falar com Especialista
             </Button>
@@ -535,14 +543,12 @@ export default function LandingPage() {
                 </li>
               </ul>
               
-              <Button 
-                variant="outline" 
-                size="lg" 
-                className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 text-lg font-semibold"
-                asChild
+              <a 
+                href="/cadastro"
+                className="inline-flex items-center justify-center w-full rounded-lg border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 text-lg font-semibold"
               >
-                <a href="/cadastro">Começar Grátis</a>
-              </Button>
+                Começar Grátis
+              </a>
             </div>
             
             {/* Plano Premium */}
@@ -604,13 +610,12 @@ export default function LandingPage() {
                 </li>
               </ul>
               
-              <Button 
-                size="lg" 
-                className="w-full bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
-                asChild
+              <a 
+                href="/cadastro"
+                className="inline-flex items-center justify-center w-full rounded-lg bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
               >
-                <a href="/cadastro">Assinar Premium</a>
-              </Button>
+                Assinar Premium
+              </a>
             </div>
           </div>
           

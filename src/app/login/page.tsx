@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { Logo } from '@/components/ui/Logo';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -23,105 +25,153 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        {/* Header */}
-        <div className="text-center">
-          <div className="flex justify-center mb-6">
-            <div className="relative">
-              <div className="w-16 h-16 bg-gradient-to-br from-gray-800 to-black rounded-lg flex items-center justify-center shadow-lg border border-primary/30">
-                <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C13.1 2 14 2.9 14 4C14 4.74 13.6 5.39 13 5.73V7H14C15.1 7 16 7.9 16 9V10H18C19.1 10 20 10.9 20 12V13H21C21.6 13 22 13.4 22 14V16C22 16.6 21.6 17 21 17H20V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V17H3C2.4 17 2 16.6 2 16V14C2 13.4 2.4 13 3 13H4V12C4 10.9 4.9 10 6 10H8V9C8 7.9 8.9 7 10 7H11V5.73C10.4 5.39 10 4.74 10 4C10 2.9 10.9 2 12 2M12 4C11.4 4 11 4.4 11 5S11.4 6 12 6 13 5.6 13 5 12.6 4 12 4M9 8V10H7V8H9M17 8V10H15V8H17M8 12V14H6V12H8M18 12V14H16V12H18M7 15V17H5V15H7M19 15V17H17V15H19M9 18V20H7V18H9M17 18V20H15V18H17Z"/>
-                </svg>
-              </div>
-            </div>
+        <div className="h-screen relative flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+            <Image
+              src="/bg-login2.png"
+              alt="Background"
+              fill
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-black/60"></div>
           </div>
-          <h2 className="text-3xl font-bold text-white mb-2">
-            Bem-vindo de volta
-          </h2>
-          <p className="text-gray-400">
-            Entre na sua conta do QG da Aprovação
-          </p>
+          <div className="max-w-6xl w-full h-full grid lg:grid-cols-2 gap-8 items-stretch relative z-10">
+        {/* Left Side - Form */}
+        <div className="max-w-md w-full h-full flex flex-col justify-center space-y-6 mx-auto">
+          {/* Header */}
+          <div className="text-center">
+            <div className="flex justify-center mb-6">
+              <Logo size="md" />
+            </div>
+            <h2 className="text-3xl font-bold text-white mb-2  from-white via-gray-100 to-gray-300 bg-clip-text">
+              Bem-vindo de volta
+            </h2>
+            <p className="text-gray-400">
+              Entre na sua conta do QG da Aprovação
+            </p>
+          </div>
+
+      {/* Form */}
+      <div className="bg-gray-800/30 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 shadow-2xl">
+        <form className="space-y-4" onSubmit={handleSubmit}>
+        <div className="space-y-4">
+          <Input
+            label="Email"
+            type="email"
+            placeholder="seu@email.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          
+          <Input
+            label="Senha"
+            type="password"
+            placeholder="••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
         </div>
 
-        {/* Form */}
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4">
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                placeholder="seu@email.com"
-              />
-            </div>
-            
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-300 mb-2">
-                Senha
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                placeholder="••••••••"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <input
-                id="remember-me"
-                name="remember-me"
-                type="checkbox"
-                className="h-4 w-4 text-primary focus:ring-primary border-gray-700 rounded bg-gray-800"
-              />
-              <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-300">
-                Lembrar de mim
-              </label>
-            </div>
-
-            <div className="text-sm">
-              <a href="#" className="font-medium text-primary hover:text-red-400 transition-colors">
-                Esqueceu a senha?
-              </a>
-            </div>
+        <div className="flex items-center justify-between text-sm">
+          <div className="flex items-center">
+            <input
+              id="remember-me"
+              name="remember-me"
+              type="checkbox"
+              className="h-4 w-4 text-primary focus:ring-primary border-gray-700 rounded bg-gray-800"
+            />
+            <label htmlFor="remember-me" className="ml-2 text-gray-300">
+              Lembrar de mim
+            </label>
           </div>
 
           <div>
-            <Button
-              type="submit"
-              size="lg"
-              disabled={isLoading}
-              className="w-full bg-primary hover:bg-red-600 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isLoading ? 'Entrando...' : 'Entrar'}
-            </Button>
+            <a href="#" className="font-medium text-primary hover:text-red-400 transition-colors">
+              Esqueceu a senha?
+            </a>
           </div>
+        </div>
 
-          <div className="text-center">
-            <p className="text-gray-400">
-              Não tem uma conta?{' '}
-              <Link href="/cadastro" className="font-medium text-primary hover:text-red-400 transition-colors">
-                Cadastre-se grátis
-              </Link>
-            </p>
-          </div>
+        <div>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={isLoading}
+            className="w-full bg-linear-to-r from-primary to-red-600 hover:from-red-500 hover:to-primary text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl transform hover:scale-[1.02]"
+          >
+            {isLoading ? (
+              <div className="flex items-center justify-center">
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                Entrando...
+              </div>
+            ) : (
+              'Entrar na Missão'
+            )}
+          </Button>
+        </div>
+
+        <div className="text-center">
+          <p className="text-gray-400">
+            Não tem uma conta?{' '}
+            <Link 
+              href="/cadastro" 
+              className="font-medium text-primary hover:text-red-400 transition-colors duration-300 hover:underline"
+            >
+              Cadastre-se grátis
+            </Link>
+          </p>
+        </div>
         </form>
+      </div>
+        </div>
+
+        {/* Right Side - Image */}
+        <div className="hidden lg:block h-full">
+          <div className="relative group h-full">
+            <Image
+              src="/login.png"
+              alt="QG da Aprovação - Sistema de Gestão de Estudos"
+              fill
+              className="object-cover rounded-2xl shadow-2xl transition-transform duration-500 group-hover:scale-105"
+              priority
+            />
+            {/* Overlay com gradiente */}
+            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent rounded-2xl"></div>
+            
+            {/* Texto sobreposto */}
+            <div className="absolute bottom-8 left-8 right-8 text-white">
+              <div className="space-y-4">
+                <h3 className="text-3xl font-bold leading-tight">
+                  Sua <span className="text-primary">missão</span> começa aqui
+                </h3>
+                <p className="text-lg text-gray-200 leading-relaxed">
+                  Junte-se a milhares de aprovados que transformaram seus estudos com o sistema mais avançado do mercado.
+                </p>
+                <div className="flex items-center space-x-4 text-sm text-gray-300">
+                  <div className="flex items-center">
+                    <div className="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                    <span>Repetição Espaçada</span>
+                  </div>
+                  <div className="flex items-center">
+                    <div className="w-2 h-2 bg-primary rounded-full mr-2"></div>
+                    <span>Análise de Desempenho</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Elemento decorativo */}
+            <div className="absolute top-6 right-6 w-12 h-12 bg-primary/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+              <svg className="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
