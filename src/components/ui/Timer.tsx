@@ -52,7 +52,7 @@ export function Timer({ className = '' }: TimerProps) {
 
       {/* Modal do Timer */}
       {showTimer && (
-        <div className="timer-modal bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="timer-modal bg-black/70 backdrop-blur-md p-4">
           <div className="timer-content bg-linear-to-br from-slate-900 to-slate-800 rounded-3xl shadow-2xl w-full max-w-lg p-8 relative border border-slate-700/50 overflow-hidden">
             {/* Background decorative elements */}
             <div className="absolute -top-10 -left-10 w-40 h-40 bg-teal-500/10 rounded-full filter blur-3xl opacity-20 animate-pulse"></div>
