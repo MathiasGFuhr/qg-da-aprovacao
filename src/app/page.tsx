@@ -59,14 +59,16 @@ export default function LandingPage() {
                 variant="ghost" 
                 size="lg" 
                 className="text-gray-300 hover:text-white hover:bg-white/5 transition-all duration-300 font-medium px-6 py-3"
+                asChild
               >
-                Entrar
+                <a href="/login">Entrar</a>
               </Button>
               <Button 
                 size="lg" 
                 className="bg-primary hover:bg-red-600 text-white font-semibold px-8 py-3 transition-all duration-300"
+                asChild
               >
-                Começar Grátis
+                <a href="/cadastro">Começar Grátis</a>
               </Button>
             </div>
 
@@ -112,8 +114,8 @@ export default function LandingPage() {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-              <Button size="lg" className="bg-primary hover:bg-red-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 shadow-xl">
-                Começar Agora - Grátis
+              <Button size="lg" className="bg-primary hover:bg-red-600 text-white px-8 py-4 text-lg font-semibold transition-all duration-300 shadow-xl" asChild>
+                <a href="/cadastro">Começar Agora - Grátis</a>
               </Button>
               <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold backdrop-blur-sm">
                 Ver Demonstração
@@ -184,8 +186,8 @@ export default function LandingPage() {
               <p className="text-lg mb-6">
                 Você está perdendo tempo, dinheiro e oportunidades. Mas isso <strong>pode mudar hoje</strong>.
               </p>
-              <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
-                Descobrir a Solução
+              <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold" asChild>
+                <a href="/cadastro">Descobrir a Solução</a>
               </Button>
             </div>
           </div>
@@ -349,8 +351,8 @@ export default function LandingPage() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
-              Começar Agora - Grátis
+            <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold" asChild>
+              <a href="/cadastro">Começar Agora - Grátis</a>
             </Button>
             <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold">
               Falar com Especialista
@@ -472,8 +474,8 @@ export default function LandingPage() {
             Junte-se a mais de 2.847 aprovados que transformaram seus estudos com o QG da Aprovação.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
-              🚀 Começar Agora - Grátis
+            <Button size="lg" className="bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold" asChild>
+              <a href="/cadastro">🚀 Começar Agora - Grátis</a>
             </Button>
             <Button variant="outline" size="lg" className="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-4 text-lg font-semibold">
               📞 Falar com Especialista
@@ -537,8 +539,9 @@ export default function LandingPage() {
                 variant="outline" 
                 size="lg" 
                 className="w-full border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-4 text-lg font-semibold"
+                asChild
               >
-                Começar Grátis
+                <a href="/cadastro">Começar Grátis</a>
               </Button>
             </div>
             
@@ -604,8 +607,9 @@ export default function LandingPage() {
               <Button 
                 size="lg" 
                 className="w-full bg-white text-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+                asChild
               >
-                Assinar Premium
+                <a href="/cadastro">Assinar Premium</a>
               </Button>
             </div>
           </div>
