@@ -3,7 +3,6 @@
 import Link from 'next/link';
 
 interface HeaderActionsProps {
-  showTimer?: boolean;
   showHelp?: boolean;
   showNotifications?: boolean;
   showDarkMode?: boolean;
@@ -12,7 +11,6 @@ interface HeaderActionsProps {
 }
 
 export function HeaderActions({
-  showTimer = true,
   showHelp = true,
   showNotifications = true,
   showDarkMode = true,
@@ -21,15 +19,6 @@ export function HeaderActions({
 }: HeaderActionsProps) {
   return (
     <div className="flex items-center space-x-4">
-      {/* Cronômetro */}
-      {showTimer && (
-        <button className="p-3 rounded-xl bg-slate-700/50 hover:bg-slate-600/50 transition-colors" title="Cronômetro">
-          <svg className="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </button>
-      )}
-
       {/* Ajuda */}
       {showHelp && (
         <button className="p-3 rounded-xl bg-slate-700/50 hover:bg-slate-600/50 transition-colors" title="Ajuda">
