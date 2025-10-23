@@ -28,18 +28,18 @@ export default function DashboardPage() {
       }
     >
       {/* Cards de Estatísticas Principais */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
         {/* Tempo de Estudo */}
-        <div className="bg-slate-800/80 backdrop-blur-sm rounded-2xl p-6 border border-slate-700/50 shadow-xl">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-14 h-14 bg-teal-500/20 rounded-xl flex items-center justify-center">
-              <svg className="w-7 h-7 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="bg-slate-800/80 backdrop-blur-sm rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-slate-700/50 shadow-xl">
+          <div className="flex items-center justify-between mb-3 sm:mb-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 bg-teal-500/20 rounded-lg sm:rounded-xl flex items-center justify-center">
+              <svg className="w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
           </div>
-          <h3 className="text-sm font-medium text-slate-400 mb-2 uppercase tracking-wide">TEMPO DE ESTUDO</h3>
-          <p className="text-3xl font-bold text-white mb-1">2h45min</p>
+          <h3 className="text-xs sm:text-sm font-medium text-slate-400 mb-2 uppercase tracking-wide">TEMPO DE ESTUDO</h3>
+          <p className="text-2xl sm:text-3xl font-bold text-white mb-1">2h45min</p>
         </div>
 
         {/* Desempenho */}
