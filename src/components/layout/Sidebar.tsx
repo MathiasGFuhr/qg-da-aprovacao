@@ -79,15 +79,16 @@ export function Sidebar({ isOpen = true, onClose }: SidebarProps) {
         ))}
       </nav>
 
-      {/* User Profile */}
-      <div className="p-4 border-t border-slate-700/50">
-        <div className="flex items-center space-x-3 p-3 rounded-lg bg-slate-700/60">
-          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-            <span className="text-sm font-bold text-white">JS</span>
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="text-white font-semibold text-sm truncate">João Silva</p>
-            <p className="text-slate-400 text-xs truncate">joao@email.com</p>
+        {/* User Profile */}
+        <div className="p-4 border-t border-slate-700/50">
+          <div className="flex items-center space-x-3 p-3 rounded-lg bg-slate-700/60">
+            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+              <span className="text-sm font-bold text-white">JS</span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-white font-semibold text-sm truncate">João Silva</p>
+              <p className="text-slate-400 text-xs truncate">joao@email.com</p>
+            </div>
           </div>
         </div>
       </div>
