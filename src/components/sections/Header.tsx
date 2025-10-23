@@ -5,7 +5,7 @@ export function Header() {
         <div className="flex justify-between items-center">
           <div className="flex items-center space-x-4">
             <div className="relative">
-              <div className="w-16 h-16 bg-gradient-to-br from-gray-800 to-black rounded-lg flex items-center justify-center shadow-lg border border-primary/30">
+              <div className="w-16 h-16 bg-linear-to-br from-gray-800 to-black rounded-lg flex items-center justify-center shadow-lg border border-primary/30">
                 <svg className="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12 2C13.1 2 14 2.9 14 4C14 4.74 13.6 5.39 13 5.73V7H14C15.1 7 16 7.9 16 9V10H18C19.1 10 20 10.9 20 12V13H21C21.6 13 22 13.4 22 14V16C22 16.6 21.6 17 21 17H20V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V17H3C2.4 17 2 16.6 2 16V14C2 13.4 2.4 13 3 13H4V12C4 10.9 4.9 10 6 10H8V9C8 7.9 8.9 7 10 7H11V5.73C10.4 5.39 10 4.74 10 4C10 2.9 10.9 2 12 2M12 4C11.4 4 11 4.4 11 5S11.4 6 12 6 13 5.6 13 5 12.6 4 12 4M9 8V10H7V8H9M17 8V10H15V8H17M8 12V14H6V12H8M18 12V14H16V12H18M7 15V17H5V15H7M19 15V17H17V15H19M9 18V20H7V18H9M17 18V20H15V18H17Z"/>
                 </svg>

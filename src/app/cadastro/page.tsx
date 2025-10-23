@@ -63,7 +63,7 @@ export default function CadastroPage() {
               priority
             />
             {/* Overlay com gradiente */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent rounded-2xl"></div>
+            <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent rounded-2xl"></div>
             
             {/* Texto sobreposto */}
             <div className="absolute bottom-8 left-8 right-8 text-white">
@@ -103,7 +103,7 @@ export default function CadastroPage() {
             <div className="flex justify-center mb-6">
               <Logo size="md" />
             </div>
-            <h2 className="text-3xl font-bold text-white mb-2 bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold text-white mb-2 bg-linear-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-white">
               Junte-se à Missão
             </h2>
             <p className="text-gray-400">
@@ -183,7 +183,7 @@ export default function CadastroPage() {
             type="submit"
             size="lg"
             disabled={isLoading}
-            className="w-full bg-gradient-to-r from-primary to-red-600 hover:from-red-500 hover:to-primary text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl transform hover:scale-[1.02]"
+            className="w-full bg-linear-to-r from-primary to-red-600 hover:from-red-500 hover:to-primary text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl hover:shadow-2xl transform hover:scale-[1.02]"
           >
             {isLoading ? (
               <div className="flex items-center justify-center">

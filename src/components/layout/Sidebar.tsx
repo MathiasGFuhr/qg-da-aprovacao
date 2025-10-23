@@ -9,20 +9,20 @@ export function Sidebar() {
   const pathname = usePathname();
 
   const menuItems = [
-    { id: 'home', name: 'Home', icon: '🏠', href: '/dashboard' },
-    { id: 'planos', name: 'Planos', icon: '📁', href: '/planos' },
-    { id: 'disciplinas', name: 'Disciplinas', icon: '📚', href: '/disciplinas' },
-    { id: 'edital', name: 'Edital', icon: '📄', href: '/edital' },
-    { id: 'planejamento', name: 'Planejamento', icon: '📅', href: '/planejamento' },
-    { id: 'revisoes', name: 'Revisões', icon: '🔄', href: '/revisoes' },
-    { id: 'historico', name: 'Histórico', icon: '🕐', href: '/historico' },
-    { id: 'estatisticas', name: 'Estatísticas', icon: '📊', href: '/estatisticas' },
-    { id: 'simulados', name: 'Simulados', icon: '📝', href: '/simulados' }
+    { id: 'home', name: 'Home', icon: '🏠', href: '/user/dashboard' },
+    { id: 'planos', name: 'Planos', icon: '📁', href: '/user/planos' },
+    { id: 'disciplinas', name: 'Disciplinas', icon: '📚', href: '/user/disciplinas' },
+    { id: 'edital', name: 'Edital', icon: '📄', href: '/user/edital' },
+    { id: 'planejamento', name: 'Planejamento', icon: '📅', href: '/user/planejamento' },
+    { id: 'revisoes', name: 'Revisões', icon: '🔄', href: '/user/revisoes' },
+    { id: 'historico', name: 'Histórico', icon: '🕐', href: '/user/historico' },
+    { id: 'estatisticas', name: 'Estatísticas', icon: '📊', href: '/user/estatisticas' },
+    { id: 'simulados', name: 'Simulados', icon: '📝', href: '/user/simulados' }
   ];
 
   const isActive = (href: string) => {
-    if (href === '/dashboard') {
-      return pathname === '/dashboard';
+    if (href === '/user/dashboard') {
+      return pathname === '/user/dashboard';
     }
     return pathname === href;
   };

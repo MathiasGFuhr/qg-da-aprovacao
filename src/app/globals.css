@@ -301,3 +301,20 @@ body {
 .hover\:text-primary:hover {
   color: var(--primary);
 }
+
+/* Classes para modais e overlays */
+.timer-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 99999 !important;
+  isolation: isolate;
+}
+
+.timer-content {
+  position: relative !important;
+  z-index: 100000 !important;
+  isolation: isolate;
+}

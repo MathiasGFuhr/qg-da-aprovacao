@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import { Sidebar } from './Sidebar';
+import { Timer } from '../ui/Timer';
+import { HeaderActions } from '../ui/HeaderActions';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -58,11 +60,13 @@ export function Layout({
                   {subtitle && <p className="text-gray-400 text-lg">{subtitle}</p>}
                 </div>
               </div>
-              {actions && (
-                <div className="flex items-center space-x-4">
-                  {actions}
-                </div>
-              )}
+              <div className="flex items-center space-x-4">
+                {/* Cronômetro sempre disponível */}
+                <Timer />
+                
+                {/* Ícones de Ação Padrão */}
+                <HeaderActions customActions={actions} />
+              </div>
             </div>
           </header>
 
